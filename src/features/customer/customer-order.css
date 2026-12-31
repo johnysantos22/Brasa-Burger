@@ -1,0 +1,2213 @@
+.brasa-page {
+  --brasa-bg: #100e0c;
+  --brasa-panel: #191613;
+  --brasa-panel-light: #211d18;
+  --brasa-text: #f7f0e2;
+  --brasa-muted: #b6aa98;
+  --brasa-yellow: #ffd447;
+  --brasa-orange: #ff7b24;
+  --brasa-red: #d82c20;
+  --brasa-border: rgba(255, 212, 71, 0.17);
+  min-height: 100vh;
+  padding-bottom: 0;
+  overflow-x: clip;
+  background:
+    radial-gradient(ellipse at 9% 34%, rgba(128, 37, 17, 0.13), transparent 36rem),
+    radial-gradient(ellipse at 94% 67%, rgba(168, 70, 14, 0.1), transparent 34rem), var(--brasa-bg);
+  color: var(--brasa-text);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.brasa-page * {
+  box-sizing: border-box;
+}
+
+.brasa-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.brasa-page button,
+.brasa-page input,
+.brasa-page select {
+  font: inherit;
+}
+
+.brasa-page button:focus-visible,
+.brasa-page a:focus-visible,
+.brasa-page input:focus-visible,
+.brasa-page select:focus-visible {
+  outline: 3px solid var(--brasa-yellow);
+  outline-offset: 3px;
+}
+
+.brasa-header {
+  position: sticky;
+  z-index: 20;
+  top: 0;
+  display: flex;
+  width: 100%;
+  min-height: 76px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid rgba(255, 212, 71, 0.12);
+  background: rgba(16, 14, 12, 0.93);
+  padding: 12px max(5vw, calc((100% - 1280px) / 2));
+  backdrop-filter: blur(16px);
+}
+
+.brasa-brand {
+  display: inline-flex;
+  min-width: max-content;
+  align-items: center;
+  gap: 10px;
+}
+
+.brasa-brand-mark {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 212, 71, 0.48);
+  border-radius: 50%;
+  background: linear-gradient(145deg, #48190e, #1a120c);
+  color: var(--brasa-yellow);
+  box-shadow: 0 0 22px rgba(245, 91, 24, 0.18);
+}
+
+.brasa-brand > span:last-child {
+  display: grid;
+  gap: 2px;
+}
+
+.brasa-brand strong {
+  color: #fff7e6;
+  font-size: 19px;
+  font-weight: 1000;
+  letter-spacing: 0.055em;
+  line-height: 1;
+}
+
+.brasa-brand strong em {
+  color: var(--brasa-yellow);
+  font-style: normal;
+}
+
+.brasa-brand small {
+  color: var(--brasa-muted);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+}
+
+.brasa-header-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 40px);
+  color: #ded3c1;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.brasa-header-nav a:hover,
+.brasa-footer-contact a:hover {
+  color: var(--brasa-yellow);
+}
+
+.brasa-header-cta,
+.brasa-primary-button {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: 0;
+  border-radius: 8px;
+  background: linear-gradient(110deg, #f8c82d, #ff941e);
+  padding: 0 17px;
+  color: #211409 !important;
+  font-size: 13px;
+  font-weight: 950;
+  transition:
+    filter 160ms ease,
+    transform 160ms ease;
+}
+
+.brasa-header-cta:hover,
+.brasa-primary-button:hover {
+  filter: brightness(1.09);
+  transform: translateY(-1px);
+}
+
+.brasa-hero {
+  position: relative;
+  display: grid;
+  min-height: 490px;
+  grid-template-columns: minmax(0, 0.95fr) minmax(360px, 1.05fr);
+  align-items: center;
+  gap: 28px;
+  overflow: hidden;
+  padding: 62px max(8vw, calc((100% - 1180px) / 2)) 70px;
+  background:
+    radial-gradient(ellipse at 2% 102%, rgba(255, 99, 22, 0.2), transparent 36%),
+    linear-gradient(110deg, #15110e 0%, #17110c 54%, #26160e 100%);
+}
+
+.brasa-hero::before,
+.brasa-hero::after {
+  position: absolute;
+  z-index: 0;
+  right: -5%;
+  bottom: -94px;
+  width: 112%;
+  height: 132px;
+  border-radius: 50% 50% 0 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(220, 49, 18, 0.26),
+    rgba(255, 170, 35, 0.15),
+    transparent
+  );
+  content: "";
+  filter: blur(16px);
+  transform: rotate(-2deg);
+}
+
+.brasa-hero::after {
+  right: 20%;
+  bottom: -116px;
+  height: 144px;
+  opacity: 0.55;
+  transform: rotate(4deg);
+}
+
+.brasa-hero-content,
+.brasa-hero-photo {
+  position: relative;
+  z-index: 1;
+}
+
+.brasa-hero-kicker,
+.brasa-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--brasa-yellow);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+
+.brasa-hero-kicker {
+  border: 1px solid rgba(255, 212, 71, 0.25);
+  border-radius: 99px;
+  background: rgba(255, 205, 59, 0.06);
+  padding: 8px 12px;
+}
+
+.brasa-hero h1 {
+  margin: 20px 0 12px;
+  color: #fff8eb;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(52px, 7vw, 86px);
+  font-weight: 900;
+  letter-spacing: -0.07em;
+  line-height: 0.95;
+}
+
+.brasa-hero h1 span {
+  color: var(--brasa-yellow);
+  font-style: italic;
+}
+
+.brasa-hero-content > p {
+  max-width: 470px;
+  margin: 0 0 24px;
+  color: #c6baaa;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.brasa-hero-content .brasa-primary-button {
+  min-height: 50px;
+  padding: 0 21px;
+  font-size: 14px;
+}
+
+.brasa-hero-footnote {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-top: 24px;
+  color: #a89c8c;
+  font-size: 11px;
+}
+
+.brasa-hero-footnote span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #e6d9c4;
+  font-weight: 750;
+}
+
+.brasa-hero-footnote span svg {
+  color: var(--brasa-orange);
+}
+
+.brasa-hero-footnote i {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--brasa-yellow);
+}
+
+.brasa-hero-photo {
+  display: flex;
+  min-height: 330px;
+  align-items: flex-end;
+  justify-content: space-between;
+  overflow: hidden;
+  border: 1px solid rgba(255, 219, 118, 0.22);
+  border-radius: 22px;
+  background:
+    linear-gradient(180deg, rgba(20, 13, 8, 0.05) 40%, rgba(14, 9, 6, 0.72) 100%),
+    url("/assets/brasa-burger.jpg") center 48% / cover,
+    #332116;
+  box-shadow:
+    0 24px 70px rgba(0, 0, 0, 0.4),
+    0 0 55px rgba(231, 82, 20, 0.12);
+  transform: rotate(1deg);
+}
+
+.brasa-hero-badge {
+  display: grid;
+  width: 88px;
+  height: 88px;
+  align-content: center;
+  justify-items: center;
+  gap: 1px;
+  margin: 20px;
+  border: 1px solid rgba(255, 212, 71, 0.83);
+  border-radius: 50%;
+  background: rgba(18, 13, 9, 0.78);
+  color: var(--brasa-yellow);
+  transform: rotate(-1deg);
+}
+
+.brasa-hero-badge span {
+  font-size: 7px;
+  font-weight: 850;
+  letter-spacing: 0.14em;
+}
+
+.brasa-hero-badge strong {
+  font-size: 16px;
+  letter-spacing: 0.08em;
+}
+
+.brasa-photo-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 18px;
+  border-radius: 99px;
+  background: rgba(13, 10, 8, 0.82);
+  padding: 9px 12px;
+  color: #fff4dc;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.brasa-photo-caption svg {
+  color: var(--brasa-orange);
+}
+
+.brasa-flame-glow {
+  position: absolute;
+  right: 22%;
+  bottom: -200px;
+  width: 440px;
+  height: 300px;
+  border-radius: 50%;
+  background: rgba(245, 67, 19, 0.13);
+  filter: blur(90px);
+  pointer-events: none;
+}
+
+.brasa-menu-wrap {
+  width: min(1280px, 100%);
+  margin: 0 auto;
+  padding: 58px 28px 80px;
+  scroll-margin-top: 82px;
+}
+
+.brasa-menu-heading,
+.brasa-section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brasa-menu-heading h2,
+.brasa-section-heading h2 {
+  margin: 7px 0 0;
+  color: #fff8ec;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 4vw, 42px);
+  font-weight: 850;
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+}
+
+.brasa-menu-heading h2 em {
+  color: var(--brasa-yellow);
+  font-weight: 700;
+}
+
+.brasa-menu-heading > p,
+.brasa-section-heading > p {
+  margin: 0 0 4px;
+  color: var(--brasa-muted);
+  font-size: 12px;
+}
+
+.brasa-category-nav {
+  position: sticky;
+  z-index: 10;
+  top: 76px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin: 23px -2px 32px;
+  border-bottom: 1px solid rgba(255, 212, 71, 0.14);
+  background: rgba(16, 14, 12, 0.96);
+  padding: 0 2px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #6d4818 transparent;
+}
+
+.brasa-category-nav button {
+  min-height: 37px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(246, 221, 175, 0.12);
+  border-radius: 99px;
+  background: #191613;
+  padding: 0 14px;
+  color: #c8bba8;
+  font-size: 11px;
+  font-weight: 800;
+  transition:
+    color 140ms ease,
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.brasa-category-nav button:hover,
+.brasa-category-nav button.active {
+  border-color: rgba(255, 212, 71, 0.7);
+  background: rgba(255, 212, 71, 0.1);
+  color: var(--brasa-yellow);
+}
+
+.brasa-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 28px;
+}
+
+.brasa-sections {
+  display: grid;
+  gap: 48px;
+  min-width: 0;
+}
+
+.brasa-menu-empty {
+  display: grid;
+  min-height: 220px;
+  align-content: center;
+  justify-items: center;
+  gap: 10px;
+  border: 1px dashed rgba(255, 212, 71, 0.24);
+  border-radius: 13px;
+  background: rgba(25, 22, 19, 0.72);
+  padding: 24px;
+  color: #b6aa98;
+  text-align: center;
+}
+
+.brasa-menu-empty svg {
+  color: var(--brasa-yellow);
+}
+
+.brasa-menu-empty strong {
+  color: #fff4df;
+  font-size: 15px;
+}
+
+.brasa-menu-empty span {
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.brasa-menu-section {
+  scroll-margin-top: 142px;
+}
+
+.brasa-section-heading {
+  margin-bottom: 19px;
+}
+
+.brasa-section-heading h2 {
+  font-size: 27px;
+}
+
+.brasa-section-heading > p {
+  max-width: 350px;
+  line-height: 1.55;
+  text-align: right;
+}
+
+.brasa-product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.brasa-product-search {
+  display: flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  border: 1px solid rgba(255, 233, 190, 0.13);
+  border-radius: 9px;
+  background: #191613;
+  padding: 0 12px;
+  color: #a99a85;
+}
+
+.brasa-product-search:focus-within {
+  border-color: rgba(255, 212, 71, 0.55);
+  box-shadow: 0 0 0 3px rgba(255, 212, 71, 0.08);
+}
+
+.brasa-global-search {
+  margin: 21px 0 0;
+}
+
+.brasa-search-result-count {
+  margin: 0 0 2px;
+  color: #b7aa97;
+  font-size: 11px;
+}
+
+.brasa-search-category + .brasa-search-category {
+  border-top: 1px solid rgba(255, 212, 71, 0.12);
+  padding-top: 22px;
+}
+
+.brasa-product-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff3df;
+  font-size: 12px;
+}
+
+.brasa-product-search input::placeholder {
+  color: #988b79;
+}
+
+.brasa-product-search input:focus-visible {
+  outline: 0;
+}
+
+.brasa-product-search > button {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #c4b59f;
+}
+
+.brasa-product-search > button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--brasa-yellow);
+}
+
+.brasa-no-results {
+  min-height: 160px;
+  margin-top: 6px;
+}
+
+.brasa-product-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255, 215, 138, 0.12);
+  border-radius: 13px;
+  background: linear-gradient(145deg, #201b16, #171411);
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.brasa-product-card:hover {
+  border-color: rgba(255, 212, 71, 0.36);
+  box-shadow: 0 9px 25px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+.brasa-product-image,
+.brasa-combo-image {
+  position: relative;
+  height: 164px;
+  overflow: hidden;
+  background: #31251a;
+}
+
+.brasa-product-image::after,
+.brasa-combo-image::after {
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(0deg, rgba(16, 12, 8, 0.56), transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.brasa-product-image img,
+.brasa-combo-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 350ms ease;
+}
+
+.brasa-product-card:hover .brasa-product-image img {
+  transform: scale(1.04);
+}
+
+.brasa-image-tag,
+.brasa-combo-stamp {
+  position: absolute;
+  z-index: 1;
+  bottom: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid rgba(255, 220, 110, 0.4);
+  border-radius: 99px;
+  background: rgba(20, 13, 7, 0.76);
+  padding: 6px 8px;
+  color: #ffe083;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+}
+
+.brasa-product-info {
+  display: flex;
+  min-height: 191px;
+  flex-direction: column;
+  padding: 13px;
+}
+
+.brasa-product-title {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brasa-product-title h3 {
+  margin: 0;
+  color: #fff5e3;
+  font-size: 14px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.brasa-product-title strong {
+  flex: 0 0 auto;
+  border-radius: 5px;
+  background: rgba(255, 212, 71, 0.12);
+  padding: 4px 6px;
+  color: var(--brasa-yellow);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.brasa-product-info > p {
+  margin: 8px 0 13px;
+  color: #b8ac9b;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.brasa-variant-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 7px 0 10px;
+  color: #c9bdab;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.brasa-variant-label select {
+  max-width: 58%;
+  min-height: 30px;
+  border: 1px solid rgba(255, 212, 71, 0.2);
+  border-radius: 6px;
+  background: #110f0d;
+  padding: 4px 7px;
+  color: #fff0d3;
+  font-size: 10px;
+}
+
+.brasa-add-button,
+.brasa-consult-button {
+  display: inline-flex;
+  min-height: 37px;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: auto;
+  border: 1px solid rgba(255, 212, 71, 0.29);
+  border-radius: 7px;
+  background: rgba(255, 212, 71, 0.09);
+  padding: 7px 9px;
+  color: var(--brasa-yellow);
+  font-size: 11px;
+  font-weight: 900;
+  text-align: center;
+  transition:
+    background 140ms ease,
+    color 140ms ease;
+}
+
+.brasa-product-quantity {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  margin-top: auto;
+  border: 1px solid rgba(255, 212, 71, 0.3);
+  border-radius: 7px;
+  background: rgba(255, 212, 71, 0.08);
+  padding: 3px 5px;
+  color: var(--brasa-yellow);
+  font-size: 10px;
+  font-weight: 900;
+}
+
+.brasa-product-quantity button {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: var(--brasa-yellow);
+  color: #211409;
+}
+
+.brasa-product-quantity button:hover {
+  background: #ffe486;
+}
+
+.brasa-acai-builder {
+  overflow: hidden;
+  border: 1px solid rgba(255, 212, 71, 0.22);
+  border-radius: 14px;
+  background: linear-gradient(145deg, #201b16, #171411);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.18);
+}
+
+.brasa-acai-banner {
+  display: grid;
+  min-height: 170px;
+  grid-template-columns: minmax(190px, 0.72fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  overflow: hidden;
+  background: linear-gradient(110deg, #291a12, #191512);
+}
+
+.brasa-acai-banner > img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+}
+
+.brasa-acai-banner > div {
+  padding: 18px 22px 18px 0;
+}
+
+.brasa-acai-banner h3 {
+  margin: 8px 0 5px;
+  color: #fff4df;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(22px, 3vw, 30px);
+}
+
+.brasa-acai-banner p {
+  margin: 0;
+  color: #bdaf9b;
+  font-size: 12px;
+}
+
+.brasa-acai-content {
+  padding: 18px;
+}
+
+.brasa-acai-demo-price {
+  margin: 0 0 8px;
+  color: #b6a78f;
+  font-size: 9px;
+  text-align: right;
+}
+
+.brasa-acai-step {
+  border-top: 1px solid rgba(255, 236, 204, 0.09);
+  padding: 16px 0;
+}
+
+.brasa-acai-step-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.brasa-acai-step-title > span {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 212, 71, 0.35);
+  border-radius: 50%;
+  background: rgba(255, 212, 71, 0.09);
+  color: var(--brasa-yellow);
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.brasa-acai-step-title h4 {
+  margin: 0;
+  color: #fff2dd;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.brasa-acai-step-title p {
+  margin: 3px 0 0;
+  color: #a99a85;
+  font-size: 10px;
+}
+
+.brasa-acai-sizes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.brasa-acai-sizes button {
+  display: grid;
+  min-height: 60px;
+  align-content: center;
+  justify-items: center;
+  gap: 4px;
+  border: 1px solid rgba(255, 237, 199, 0.14);
+  border-radius: 8px;
+  background: #12100e;
+  color: #e7dac4;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease;
+}
+
+.brasa-acai-sizes button.selected {
+  border-color: rgba(255, 212, 71, 0.68);
+  background: rgba(255, 212, 71, 0.1);
+}
+
+.brasa-acai-sizes strong {
+  font-size: 12px;
+}
+
+.brasa-acai-sizes span {
+  color: var(--brasa-yellow);
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.brasa-acai-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.brasa-acai-options button {
+  display: inline-flex;
+  min-height: 39px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid rgba(255, 237, 199, 0.15);
+  border-radius: 8px;
+  background: #12100e;
+  padding: 7px 11px;
+  color: #d7c9b3;
+  font-size: 10px;
+  font-weight: 750;
+  transition:
+    border-color 140ms ease,
+    background 140ms ease,
+    color 140ms ease;
+}
+
+.brasa-acai-options button.selected {
+  border-color: rgba(255, 212, 71, 0.64);
+  background: rgba(255, 212, 71, 0.12);
+  color: #ffe083;
+}
+
+.brasa-acai-options button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+.brasa-acai-order {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(190px, 0.75fr);
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid rgba(255, 212, 71, 0.2);
+  padding-top: 16px;
+}
+
+.brasa-acai-order > div:first-child {
+  display: grid;
+  gap: 5px;
+  color: #bdaf9b;
+  font-size: 10px;
+}
+
+.brasa-acai-order > div:first-child strong {
+  color: var(--brasa-yellow);
+  font-size: 18px;
+}
+
+.brasa-acai-order > .brasa-primary-button {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  font-size: 11px;
+}
+
+.brasa-add-button:hover:not(:disabled),
+.brasa-consult-button:hover {
+  background: var(--brasa-yellow);
+  color: #231608;
+}
+
+.brasa-add-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.brasa-consult-button {
+  background: rgba(35, 180, 119, 0.1);
+  border-color: rgba(35, 180, 119, 0.25);
+  color: #8de1b5;
+}
+
+.brasa-combo-card {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.8fr) minmax(0, 1fr);
+  overflow: hidden;
+  border: 1px solid rgba(255, 212, 71, 0.34);
+  border-radius: 16px;
+  background: linear-gradient(112deg, #2b1d12, #191511 68%);
+  box-shadow: 0 12px 35px rgba(177, 69, 13, 0.08);
+}
+
+.brasa-combo-image {
+  height: 100%;
+  min-height: 226px;
+}
+
+.brasa-combo-image img {
+  min-height: 226px;
+}
+
+.brasa-combo-stamp {
+  bottom: 15px;
+  left: 15px;
+}
+
+.brasa-combo-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 25px;
+}
+
+.brasa-combo-copy h3 {
+  margin: 11px 0;
+  color: #fff6e5;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(22px, 3vw, 31px);
+  line-height: 1.2;
+}
+
+.brasa-combo-copy h3 span {
+  color: var(--brasa-yellow);
+  white-space: nowrap;
+}
+
+.brasa-combo-copy p {
+  margin: 0 0 18px;
+  color: #c5b7a3;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.brasa-combo-copy .brasa-add-button {
+  width: auto;
+  min-width: 190px;
+  margin-top: 0;
+  padding: 0 13px;
+}
+
+.brasa-desktop-cart {
+  position: sticky;
+  top: 108px;
+}
+
+.brasa-cart {
+  overflow: hidden;
+  border: 1px solid rgba(255, 212, 71, 0.21);
+  border-radius: 13px;
+  background: #191613;
+  box-shadow: 0 18px 55px rgba(0, 0, 0, 0.22);
+}
+
+.brasa-cart-heading {
+  display: flex;
+  min-height: 68px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 212, 71, 0.13);
+  background: linear-gradient(105deg, rgba(216, 44, 32, 0.19), rgba(255, 166, 33, 0.08));
+  padding: 12px 16px;
+}
+
+.brasa-cart-title {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: var(--brasa-yellow);
+}
+
+.brasa-cart-title > div {
+  display: grid;
+  gap: 3px;
+}
+
+.brasa-cart-title h2 {
+  margin: 0;
+  color: #fff4df;
+  font-size: 15px;
+  font-weight: 900;
+}
+
+.brasa-cart-title span {
+  color: #b8aa96;
+  font-size: 10px;
+}
+
+.brasa-cart-body {
+  padding: 15px;
+}
+
+.brasa-cart-scroll {
+  max-height: calc(88vh - 68px);
+  overflow-y: auto;
+}
+
+.brasa-cart-empty {
+  display: grid;
+  min-height: 178px;
+  align-content: center;
+  justify-items: center;
+  gap: 9px;
+  color: #a89c8d;
+  text-align: center;
+}
+
+.brasa-cart-empty svg {
+  color: var(--brasa-orange);
+}
+
+.brasa-cart-empty strong {
+  color: #f4ead8;
+  font-size: 13px;
+}
+
+.brasa-cart-empty span {
+  font-size: 11px;
+}
+
+.brasa-cart-list {
+  display: grid;
+  gap: 11px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.brasa-cart-item {
+  display: grid;
+  grid-template-columns: 55px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 238, 210, 0.08);
+  padding-bottom: 11px;
+}
+
+.brasa-cart-item > img {
+  width: 55px;
+  height: 55px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.brasa-cart-item-main,
+.brasa-cart-item-end {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+}
+
+.brasa-cart-item-main > strong {
+  color: #fff2dc;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.brasa-cart-item-main > span {
+  color: #b2a693;
+  font-size: 9px;
+}
+
+.brasa-cart-item-end {
+  justify-items: end;
+}
+
+.brasa-cart-item-end > strong {
+  color: var(--brasa-yellow);
+  font-size: 10px;
+}
+
+.brasa-cart-item-end > button,
+.brasa-icon-button {
+  display: grid;
+  width: 27px;
+  height: 27px;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #b7a895;
+}
+
+.brasa-cart-item-end > button:hover,
+.brasa-icon-button:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ff8b79;
+}
+
+.brasa-quantity {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 4px;
+  color: #fff2dc;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.brasa-quantity button {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border: 1px solid rgba(255, 212, 71, 0.25);
+  border-radius: 5px;
+  background: rgba(255, 212, 71, 0.06);
+  color: var(--brasa-yellow);
+}
+
+.brasa-quantity button:hover {
+  background: rgba(255, 212, 71, 0.19);
+}
+
+.brasa-total-box {
+  display: grid;
+  gap: 9px;
+  margin: 13px 0;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 12px;
+}
+
+.brasa-total-box > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: #c5b7a4;
+  font-size: 11px;
+}
+
+.brasa-total-box > div strong {
+  color: #f5ead7;
+  font-weight: 800;
+}
+
+.brasa-total-box .brasa-total {
+  border-top: 1px solid rgba(255, 212, 71, 0.15);
+  margin-top: 2px;
+  padding-top: 9px;
+  color: #fff1d4;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.brasa-total-box .brasa-total strong {
+  color: var(--brasa-yellow);
+  font-size: 16px;
+}
+
+.brasa-muted {
+  color: #9c8f7e;
+  font-size: 9px;
+}
+
+.brasa-full-button {
+  width: 100%;
+  min-height: 45px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.brasa-full-button:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.65);
+  opacity: 0.55;
+}
+
+.brasa-cart-disclaimer {
+  margin: 10px 0 0;
+  color: #9c8f7e;
+  font-size: 9px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.brasa-footer {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 16px 30px;
+  border-top: 1px solid rgba(255, 212, 71, 0.17);
+  background: #0c0a08;
+  padding: 25px max(5vw, calc((100% - 1280px) / 2));
+}
+
+.brasa-footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.brasa-footer-brand .brasa-brand-mark {
+  width: 37px;
+  height: 37px;
+}
+
+.brasa-footer-brand > div {
+  display: grid;
+  gap: 3px;
+}
+
+.brasa-footer-brand strong {
+  color: #fff2df;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.brasa-footer-brand > div > span {
+  color: var(--brasa-yellow);
+  font-size: 10px;
+}
+
+.brasa-footer > p {
+  margin: 0;
+  color: #a99c8b;
+  font-size: 11px;
+}
+
+.brasa-footer-contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: 12px 20px;
+}
+
+.brasa-footer-contact a,
+.brasa-footer-contact span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #e9decc;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.brasa-footer-contact svg {
+  color: var(--brasa-yellow);
+}
+
+.brasa-footer > small {
+  grid-column: 1 / -1;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 13px;
+  color: #74695d;
+  font-size: 9px;
+}
+
+.brasa-toast {
+  position: fixed;
+  z-index: 60;
+  right: 20px;
+  bottom: 24px;
+  display: flex;
+  max-width: min(440px, calc(100vw - 32px));
+  align-items: center;
+  gap: 9px;
+  border: 1px solid rgba(255, 212, 71, 0.3);
+  border-radius: 9px;
+  background: #221a11;
+  padding: 12px 15px;
+  color: #fff2d6;
+  font-size: 12px;
+  font-weight: 750;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.brasa-toast svg {
+  flex: 0 0 auto;
+  color: var(--brasa-yellow);
+}
+
+.brasa-mobile-cart,
+.brasa-cart-overlay {
+  display: none;
+}
+
+.brasa-back-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  padding: 0 0 13px;
+  color: #c9b9a2;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.brasa-back-button:hover {
+  color: var(--brasa-yellow);
+}
+
+.brasa-step-label {
+  margin: 2px 0 15px;
+  color: var(--brasa-yellow);
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+}
+
+.brasa-field,
+.brasa-field-label {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 13px;
+  color: #eee1cb;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.brasa-field > span {
+  color: #9e917f;
+  font-weight: 600;
+}
+
+.brasa-field input {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid rgba(255, 233, 190, 0.15);
+  border-radius: 7px;
+  background: #100e0c;
+  padding: 0 10px;
+  color: #fff3df;
+  font-size: 11px;
+}
+
+.brasa-field input::placeholder {
+  color: #84796b;
+}
+
+.brasa-choice-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.brasa-choice {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  align-items: center;
+  gap: 3px 6px;
+  min-height: 51px;
+  border: 1px solid rgba(255, 233, 190, 0.15);
+  border-radius: 7px;
+  background: #100e0c;
+  padding: 8px;
+  color: #ddd0bc;
+  font-size: 10px;
+  font-weight: 850;
+  text-align: left;
+}
+
+.brasa-choice svg {
+  grid-row: span 2;
+  color: #d5a82f;
+}
+
+.brasa-choice small {
+  color: #a99b87;
+  font-size: 8px;
+}
+
+.brasa-choice.active,
+.brasa-payment-option.active {
+  border-color: rgba(255, 212, 71, 0.68);
+  background: rgba(255, 212, 71, 0.08);
+  color: var(--brasa-yellow);
+}
+
+.brasa-payment-options {
+  display: grid;
+  gap: 7px;
+  margin: 4px 0 13px;
+}
+
+.brasa-payment-options .brasa-field-label {
+  margin: 0 0 2px;
+}
+
+.brasa-payment-option {
+  display: flex;
+  min-height: 48px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(255, 233, 190, 0.15);
+  border-radius: 7px;
+  background: #100e0c;
+  padding: 8px 10px;
+  color: #d8cbb8;
+  text-align: left;
+}
+
+.brasa-payment-option > svg {
+  color: #d8aa32;
+}
+
+.brasa-payment-option > span {
+  display: grid;
+  gap: 3px;
+}
+
+.brasa-payment-option strong {
+  font-size: 10px;
+}
+
+.brasa-payment-option small {
+  color: #a89b89;
+  font-size: 8px;
+}
+
+.brasa-pix-demo,
+.brasa-card-demo {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(255, 212, 71, 0.15);
+  border-radius: 8px;
+  background: #211a12;
+  padding: 10px;
+}
+
+.brasa-qr {
+  display: block;
+  width: 72px;
+  height: 72px;
+  border: 4px solid white;
+  border-radius: 4px;
+  image-rendering: pixelated;
+}
+
+.brasa-pix-demo > div:nth-child(2) strong {
+  color: #fff1d5;
+  font-size: 10px;
+}
+
+.brasa-pix-demo > div:nth-child(2) p,
+.brasa-card-demo p {
+  margin: 4px 0 0;
+  color: #b1a38f;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.brasa-pix-copy {
+  display: flex;
+  min-width: 0;
+  grid-column: 1 / -1;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  background: #100e0c;
+  padding: 7px;
+}
+
+.brasa-pix-copy code {
+  min-width: 0;
+  flex: 1;
+  overflow-wrap: anywhere;
+  color: #f7df9a;
+  font-size: 8px;
+}
+
+.brasa-pix-copy button {
+  display: grid;
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid rgba(255, 212, 71, 0.2);
+  border-radius: 5px;
+  background: rgba(255, 212, 71, 0.08);
+  color: var(--brasa-yellow);
+}
+
+.brasa-copy-feedback {
+  grid-column: 1 / -1;
+  color: #9be4b6;
+  font-size: 9px;
+}
+
+.brasa-copy-feedback.error {
+  color: #ffc274;
+}
+
+.brasa-card-demo {
+  grid-template-columns: 27px 1fr;
+  color: var(--brasa-yellow);
+}
+
+.brasa-demo-note {
+  margin: 10px 0;
+  color: #c7a969;
+  font-size: 9px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.brasa-spinner {
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(33, 20, 9, 0.35);
+  border-top-color: #211409;
+  border-radius: 50%;
+  animation: brasa-spin 700ms linear infinite;
+}
+
+@keyframes brasa-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.brasa-success {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 7px 0 3px;
+  text-align: center;
+}
+
+.brasa-success-icon {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  margin-bottom: 12px;
+  border: 1px solid rgba(125, 224, 153, 0.35);
+  border-radius: 50%;
+  background: rgba(75, 181, 111, 0.12);
+  color: #82db9d;
+}
+
+.brasa-success h3 {
+  margin: 6px 0 0;
+  color: #fff4df;
+  font-size: 20px;
+  font-weight: 950;
+}
+
+.brasa-success > .brasa-demo-note {
+  margin: 8px 0 15px;
+}
+
+.brasa-receipt {
+  width: 100%;
+  border: 1px solid rgba(255, 212, 71, 0.16);
+  border-radius: 8px;
+  background: #100e0c;
+  padding: 11px;
+  text-align: left;
+}
+
+.brasa-receipt-order,
+.brasa-receipt-line,
+.brasa-receipt-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 9px;
+  padding: 6px 0;
+  color: #c7b9a4;
+  font-size: 9px;
+}
+
+.brasa-receipt-order {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e6d7bf;
+}
+
+.brasa-receipt-order strong {
+  color: var(--brasa-yellow);
+}
+
+.brasa-receipt-line > span {
+  max-width: 72%;
+}
+
+.brasa-receipt-total {
+  border-top: 1px solid rgba(255, 212, 71, 0.18);
+  margin-top: 3px;
+  color: #fff1d5;
+  font-weight: 850;
+}
+
+.brasa-receipt-total strong {
+  color: var(--brasa-yellow);
+}
+
+.brasa-receipt > p {
+  margin: 4px 0 0;
+  color: #a99b87;
+  font-size: 8px;
+}
+
+.brasa-success .brasa-full-button {
+  margin-top: 14px;
+}
+
+@media (min-width: 1100px) {
+  .brasa-desktop-cart .brasa-cart {
+    max-height: calc(100vh - 126px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 1050px) {
+  .brasa-layout {
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 18px;
+  }
+
+  .brasa-menu-wrap {
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .brasa-product-grid {
+    gap: 10px;
+  }
+
+  .brasa-product-info {
+    padding: 11px;
+  }
+
+  .brasa-product-image {
+    height: 140px;
+  }
+}
+
+@media (max-width: 800px) {
+  .brasa-header {
+    min-height: 67px;
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .brasa-header-cta {
+    display: none;
+  }
+
+  .brasa-header-nav {
+    display: none;
+  }
+
+  .brasa-brand-mark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .brasa-brand strong {
+    font-size: 17px;
+  }
+
+  .brasa-hero {
+    min-height: 0;
+    grid-template-columns: 1fr;
+    gap: 0;
+    padding: 30px 24px 34px;
+    background:
+      linear-gradient(90deg, #15110e 0%, rgba(21, 17, 14, 0.97) 42%, rgba(21, 17, 14, 0.35) 100%),
+      url("/assets/brasa-burger.jpg") 92% center / auto 100% no-repeat,
+      #15110e;
+  }
+
+  .brasa-hero-content {
+    max-width: 65%;
+  }
+
+  .brasa-hero h1 {
+    margin: 13px 0 8px;
+    font-size: clamp(42px, 8vw, 58px);
+  }
+
+  .brasa-hero-content > p {
+    display: -webkit-box;
+    overflow: hidden;
+    max-width: 450px;
+    margin-bottom: 14px;
+    font-size: 12px;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .brasa-hero-photo {
+    display: none;
+  }
+
+  .brasa-hero-footnote {
+    margin-top: 14px;
+  }
+
+  .brasa-menu-wrap {
+    padding: 43px 20px 74px;
+  }
+
+  .brasa-global-search {
+    margin-top: 17px;
+  }
+
+  .brasa-category-nav {
+    top: 67px;
+  }
+
+  .brasa-layout {
+    display: block;
+  }
+
+  .brasa-desktop-cart {
+    display: none;
+  }
+
+  .brasa-mobile-cart {
+    position: relative;
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    border: 1px solid rgba(255, 212, 71, 0.3);
+    border-radius: 9px;
+    background: rgba(255, 212, 71, 0.08);
+    padding: 5px 9px;
+    color: var(--brasa-yellow);
+    cursor: pointer;
+  }
+
+  .brasa-mobile-cart-icon {
+    position: relative;
+    display: grid;
+    width: 27px;
+    height: 27px;
+    place-items: center;
+  }
+
+  .brasa-mobile-cart-icon b {
+    position: absolute;
+    top: -5px;
+    right: -6px;
+    display: grid;
+    min-width: 18px;
+    height: 18px;
+    place-items: center;
+    border: 1px solid rgba(255, 212, 71, 0.6);
+    border-radius: 50%;
+    background: #24160c;
+    padding: 0 3px;
+    color: #ffe083;
+    font-size: 9px;
+  }
+
+  .brasa-mobile-cart > span:nth-child(2) {
+    display: grid;
+    gap: 3px;
+  }
+
+  .brasa-mobile-cart small {
+    font-size: 9px;
+    font-weight: 750;
+  }
+
+  .brasa-mobile-cart strong {
+    font-size: 13px;
+    font-weight: 1000;
+  }
+
+  .brasa-cart-overlay {
+    position: fixed;
+    z-index: 50;
+    inset: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.68);
+    padding: 14px 12px max(12px, env(safe-area-inset-bottom));
+    backdrop-filter: blur(5px);
+  }
+
+  .brasa-cart-modal {
+    width: min(100%, 500px);
+    max-height: 88vh;
+    overflow: hidden;
+    border-radius: 16px;
+    animation: brasa-slide-up 180ms ease-out;
+  }
+
+  @keyframes brasa-slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .brasa-cart-scroll {
+    max-height: calc(88vh - 68px);
+  }
+
+  .brasa-footer {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 22px 20px 30px;
+  }
+
+  .brasa-footer-contact {
+    justify-content: start;
+  }
+
+  .brasa-footer > small {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .brasa-header {
+    gap: 9px;
+  }
+
+  .brasa-brand {
+    gap: 8px;
+  }
+
+  .brasa-header-cta {
+    min-height: 38px;
+    gap: 6px;
+    padding: 0 10px;
+    font-size: 10px;
+  }
+
+  .brasa-header-cta svg {
+    width: 14px;
+  }
+
+  .brasa-mobile-cart {
+    min-height: 40px;
+    gap: 0;
+    padding: 5px 8px;
+  }
+
+  .brasa-mobile-cart-icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .brasa-mobile-cart > span:nth-child(2) {
+    display: none;
+  }
+
+  .brasa-hero {
+    min-height: 236px;
+    padding: 25px 19px 24px;
+    background:
+      linear-gradient(90deg, #15110e 0%, rgba(21, 17, 14, 0.95) 39%, rgba(21, 17, 14, 0.18) 100%),
+      url("/assets/brasa-burger.jpg") 88% center / auto 100% no-repeat,
+      #15110e;
+  }
+
+  .brasa-hero-content {
+    max-width: 74%;
+  }
+
+  .brasa-hero-kicker {
+    gap: 5px;
+    padding: 6px 9px;
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  .brasa-hero h1 {
+    margin-top: 11px;
+    font-size: clamp(39px, 11vw, 51px);
+  }
+
+  .brasa-hero-content > p {
+    font-size: 10px;
+  }
+
+  .brasa-hero-photo {
+    display: none;
+  }
+
+  .brasa-hero-badge {
+    width: 69px;
+    height: 69px;
+    margin: 12px;
+  }
+
+  .brasa-hero-badge strong {
+    font-size: 12px;
+  }
+
+  .brasa-photo-caption {
+    margin: 11px;
+    font-size: 7px;
+  }
+
+  .brasa-menu-wrap {
+    padding: 26px 15px 46px;
+  }
+
+  .brasa-acai-banner {
+    min-height: 112px;
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .brasa-acai-banner > img {
+    height: 112px;
+  }
+
+  .brasa-acai-banner > div {
+    padding: 10px 12px;
+  }
+
+  .brasa-acai-banner h3 {
+    margin: 5px 0 4px;
+    font-size: 19px;
+  }
+
+  .brasa-acai-banner p {
+    font-size: 10px;
+  }
+
+  .brasa-acai-content {
+    padding: 12px;
+  }
+
+  .brasa-acai-step {
+    padding: 14px 0;
+  }
+
+  .brasa-acai-options {
+    gap: 7px;
+  }
+
+  .brasa-acai-options button {
+    min-height: 42px;
+    padding: 8px 10px;
+    font-size: 10px;
+  }
+
+  .brasa-acai-order {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .brasa-acai-order > .brasa-primary-button {
+    min-height: 48px;
+  }
+
+  .brasa-global-search {
+    min-height: 44px;
+    margin-top: 14px;
+    margin-bottom: 0;
+    border-radius: 8px;
+  }
+
+  .brasa-menu-heading {
+    align-items: start;
+  }
+
+  .brasa-menu-heading > p {
+    max-width: 115px;
+    padding-top: 21px;
+    font-size: 10px;
+    text-align: right;
+  }
+
+  .brasa-menu-heading h2 {
+    font-size: 31px;
+  }
+
+  .brasa-category-nav {
+    top: 67px;
+    gap: 7px;
+    margin: 14px -15px 19px;
+    border-bottom: 1px solid rgba(255, 212, 71, 0.18);
+    padding: 0 15px 10px;
+    scroll-padding-inline: 15px;
+    scrollbar-width: none;
+  }
+
+  .brasa-category-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .brasa-category-nav button {
+    min-height: 40px;
+    border-radius: 8px;
+    padding: 0 12px;
+    font-size: 10px;
+  }
+
+  .brasa-section-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 13px;
+  }
+
+  .brasa-section-heading h2 {
+    font-size: 24px;
+  }
+
+  .brasa-section-heading > p {
+    max-width: none;
+    text-align: left;
+  }
+
+  .brasa-sections {
+    gap: 18px;
+  }
+
+  .brasa-section-heading {
+    margin-bottom: 11px;
+  }
+
+  .brasa-section-heading > p {
+    font-size: 10px;
+  }
+
+  .brasa-product-grid {
+    grid-template-columns: 1fr;
+    gap: 11px;
+  }
+
+  .brasa-product-card {
+    display: grid;
+    grid-template-columns: 100px minmax(0, 1fr);
+    min-height: 128px;
+    border-radius: 10px;
+  }
+
+  .brasa-product-image {
+    height: 100%;
+    min-height: 128px;
+  }
+
+  .brasa-image-tag {
+    right: 5px;
+    bottom: 6px;
+    left: 5px;
+    justify-content: center;
+    gap: 3px;
+    padding: 5px 4px;
+    font-size: 6px;
+    letter-spacing: 0.06em;
+  }
+
+  .brasa-product-info {
+    min-height: 0;
+    padding: 9px;
+  }
+
+  .brasa-product-title h3 {
+    font-size: 13px;
+  }
+
+  .brasa-product-title strong {
+    padding: 4px 5px;
+    font-size: 10px;
+  }
+
+  .brasa-product-info > p {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 5px 0 7px;
+    font-size: 9px;
+    line-height: 1.4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .brasa-add-button,
+  .brasa-consult-button {
+    min-height: 38px;
+    border-radius: 8px;
+    font-size: 11px;
+  }
+
+  .brasa-product-quantity {
+    min-height: 38px;
+    font-size: 10px;
+  }
+
+  .brasa-product-quantity button {
+    width: 32px;
+    height: 32px;
+  }
+
+  .brasa-product-search {
+    min-height: 44px;
+    margin-bottom: 11px;
+    border-radius: 8px;
+  }
+
+  .brasa-product-search input {
+    font-size: 11px;
+  }
+
+  .brasa-variant-label {
+    margin: 4px 0 6px;
+    font-size: 9px;
+  }
+
+  .brasa-variant-label select {
+    min-height: 27px;
+  }
+
+  .brasa-combo-card {
+    grid-template-columns: 1fr;
+  }
+
+  .brasa-combo-image,
+  .brasa-combo-image img {
+    height: 190px;
+    min-height: 190px;
+  }
+
+  .brasa-combo-copy {
+    padding: 17px;
+  }
+
+  .brasa-combo-copy h3 {
+    font-size: 25px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brasa-page *,
+  .brasa-page *::before,
+  .brasa-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
